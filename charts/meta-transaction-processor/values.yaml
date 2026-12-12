@@ -2,7 +2,7 @@ replicaCount: 1
 image:
   repository: dimozone/meta-transaction-processor
   pullPolicy: IfNotPresent
-  tag: 45abbf1
+  tag: d2a14d8
 imagePullSecrets: []
 nameOverride: ''
 fullnameOverride: ''

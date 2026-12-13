@@ -1,12 +1,13 @@
 module github.com/DIMO-Network/meta-transaction-processor
 
-go 1.24.0
+go 1.27
 
 require (
 	github.com/DIMO-Network/shared v0.12.9
 	github.com/IBM/sarama v1.43.3
 	github.com/aws/aws-sdk-go-v2 v1.30.3
 	github.com/aws/aws-sdk-go-v2/config v1.27.27
+	github.com/aws/aws-sdk-go-v2/credentials v1.17.27
 	github.com/aws/aws-sdk-go-v2/service/kms v1.35.3
 	github.com/burdiyan/kafkautil v0.0.0-20240215092415-7e6d3d0fc870
 	github.com/docker/go-connections v0.6.0
@@ -32,8 +33,6 @@ require (
 	google.golang.org/grpc v1.67.0
 	google.golang.org/protobuf v1.34.2
 )
-
-require github.com/aws/aws-sdk-go-v2/credentials v1.17.27
 
 require (
 	dario.cat/mergo v1.0.2 // indirect

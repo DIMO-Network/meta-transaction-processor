@@ -13,8 +13,6 @@ env:
   BOOST_AFTER_BLOCKS: 150
   BLOCK_TIME: 2
   KAFKA_SERVERS: kafka-prod-dimo-kafka-kafka-bootstrap:9092
-ingress:
-  enabled: false
 resources:
   limits:
     cpu: 1

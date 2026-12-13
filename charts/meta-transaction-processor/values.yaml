@@ -2,7 +2,7 @@ replicaCount: 1
 image:
   repository: dimozone/meta-transaction-processor
   pullPolicy: IfNotPresent
-  tag: 9611c96
+  tag: 2e23de2
 imagePullSecrets: []
 nameOverride: ''
 fullnameOverride: ''
@@ -60,17 +60,16 @@ ports:
   - name: grpc
     containerPort: 8086
     protocol: TCP
-# Public entry on the shared Gateway (templates/httproute.yaml).
 route:
   enabled: false
   hostnames:
-  - meta-transaction-processor.dev.dimo.zone
+    - meta-transaction-processor.dev.dimo.zone
   paths:
-  - path: /
-    type: PathPrefix
+    - path: /
+      type: PathPrefix
   cors:
     allowOrigins:
-    - https://app.dev.dimo.zone
+      - https://app.dev.dimo.zone
     allowCredentials: true
 resources:
   limits:

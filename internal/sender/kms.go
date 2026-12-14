@@ -13,7 +13,6 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/kms/types"
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/crypto"
-	"github.com/ethereum/go-ethereum/crypto/secp256k1"
 )
 
 var secp256k1N = crypto.S256().Params().N
@@ -113,7 +112,7 @@ func FromKMS(ctx context.Context, client *kms.Client, keyID string) (Sender, err
 		return nil, err
 	}
 
-	pubBytes := secp256k1.S256().Marshal(pub.X, pub.Y)
+	pubBytes := crypto.FromECDSAPub(pub)
 
 	addr := crypto.PubkeyToAddress(*pub)
 

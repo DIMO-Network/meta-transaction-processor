@@ -1,6 +1,4 @@
-FROM golang:1.24 AS build
-
-RUN useradd -u 10001 dimo
+FROM golang:1.27 AS build
 
 WORKDIR /go/src/github.com/DIMO-Network/meta-transaction-processor/
 COPY . /go/src/github.com/DIMO-Network/meta-transaction-processor/
@@ -14,20 +12,18 @@ RUN go mod tidy
 RUN go mod vendor
 RUN make install
 
-FROM busybox AS package
+FROM gcr.io/distroless/static-debian13:nonroot AS package
 
 LABEL maintainer="DIMO <hello@dimo.zone>"
 
 WORKDIR /
 
-COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
-COPY --from=build /etc/passwd /etc/passwd
 COPY --from=build /go/src/github.com/DIMO-Network/meta-transaction-processor/target/bin/meta-transaction-processor .
 COPY --from=build /go/src/github.com/DIMO-Network/meta-transaction-processor/migrations ./migrations
 
-USER dimo
+USER nonroot:nonroot
 
 EXPOSE 8080
 EXPOSE 8888
 
-CMD /meta-transaction-processor
+CMD ["/meta-transaction-processor"]

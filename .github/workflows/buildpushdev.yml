@@ -30,6 +30,7 @@ jobs:
         uses: docker/build-push-action@v3
         with:
           context: .
+          platforms: linux/amd64,linux/arm64
           file: ./resources/docker/Dockerfile
           push: true
           tags: dimozone/meta-transaction-processor:${{ steps.slug.outputs.sha7 }}, dimozone/meta-transaction-processor:latest

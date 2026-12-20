@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/DIMO-Network/shared"
+	"github.com/DIMO-Network/shared/pkg/payloads"
 	"github.com/IBM/sarama"
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/common/hexutil"
@@ -74,7 +74,7 @@ type ceData struct {
 }
 
 func (p *kafkaProducer) Confirmed(msg *ConfirmedMsg) {
-	event := shared.CloudEvent[ceData]{
+	event := payloads.CloudEvent[ceData]{
 		ID:          ksuid.New().String(),
 		Source:      "meta-transaction-processor",
 		Subject:     msg.ID,
@@ -111,7 +111,7 @@ func (p *kafkaProducer) Confirmed(msg *ConfirmedMsg) {
 }
 
 func (p *kafkaProducer) Submitted(msg *SubmittedMsg) {
-	event := shared.CloudEvent[ceData]{
+	event := payloads.CloudEvent[ceData]{
 		ID:          ksuid.New().String(),
 		Source:      "meta-transaction-processor",
 		Subject:     msg.ID,
@@ -146,7 +146,7 @@ func (p *kafkaProducer) Submitted(msg *SubmittedMsg) {
 }
 
 func (p *kafkaProducer) Mined(msg *MinedMsg) {
-	event := shared.CloudEvent[ceData]{
+	event := payloads.CloudEvent[ceData]{
 		ID:          ksuid.New().String(),
 		Source:      "meta-transaction-processor",
 		Subject:     msg.ID,
@@ -181,7 +181,7 @@ func (p *kafkaProducer) Mined(msg *MinedMsg) {
 }
 
 func (p *kafkaProducer) Failed(msg *FailedMsg) {
-	event := shared.CloudEvent[ceData]{
+	event := payloads.CloudEvent[ceData]{
 		ID:          ksuid.New().String(),
 		Source:      "meta-transaction-processor",
 		Subject:     msg.ID,

@@ -6,8 +6,8 @@ import (
 	"math/rand/v2"
 
 	"github.com/DIMO-Network/meta-transaction-processor/internal/models"
-	"github.com/DIMO-Network/shared"
-	"github.com/DIMO-Network/shared/db"
+	"github.com/DIMO-Network/shared/pkg/db"
+	"github.com/DIMO-Network/shared/pkg/payloads"
 	"github.com/IBM/sarama"
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/common/hexutil"
@@ -48,7 +48,7 @@ func (c *consumer) ConsumeClaim(session sarama.ConsumerGroupSession, claim saram
 			requestsTotal.Inc()
 			logger := c.logger.With().Int32("partition", msg.Partition).Int64("offset", msg.Offset).Logger()
 
-			var event shared.CloudEvent[TransactionEventData]
+			var event payloads.CloudEvent[TransactionEventData]
 			if err := json.Unmarshal(msg.Value, &event); err != nil {
 				logger.Err(err).Msg("Couldn't parse request, skipping.")
 				session.MarkMessage(msg, "")

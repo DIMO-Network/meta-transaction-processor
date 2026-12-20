@@ -10,7 +10,7 @@ import (
 	"github.com/DIMO-Network/meta-transaction-processor/internal/models"
 	"github.com/DIMO-Network/meta-transaction-processor/internal/sender"
 	"github.com/DIMO-Network/meta-transaction-processor/internal/status"
-	"github.com/DIMO-Network/shared/db"
+	"github.com/DIMO-Network/shared/pkg/db"
 	"github.com/ericlagergren/decimal"
 	"github.com/ethereum/go-ethereum"
 	"github.com/ethereum/go-ethereum/common"

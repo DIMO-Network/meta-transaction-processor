@@ -21,9 +21,10 @@ import (
 	"github.com/DIMO-Network/meta-transaction-processor/internal/status"
 	"github.com/DIMO-Network/meta-transaction-processor/internal/ticker"
 	mtpgrpc "github.com/DIMO-Network/meta-transaction-processor/pkg/grpc"
-	"github.com/DIMO-Network/shared"
-	"github.com/DIMO-Network/shared/db"
-	"github.com/DIMO-Network/shared/middleware/metrics"
+	"github.com/DIMO-Network/server-garage/pkg/fibercommon"
+	"github.com/DIMO-Network/shared/pkg/db"
+	"github.com/DIMO-Network/shared/pkg/middleware/metrics"
+	ssettings "github.com/DIMO-Network/shared/pkg/settings"
 	"github.com/IBM/sarama"
 	awsconfig "github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/kms"
@@ -53,7 +54,7 @@ func main() {
 	ctx, cancel := context.WithCancel(context.Background())
 
 	logger := zerolog.New(os.Stdout).With().Timestamp().Str("app", "meta-transaction-processor").Logger()
-	settings, err := shared.LoadConfig[config.Settings]("settings.yaml")
+	settings, err := ssettings.LoadConfig[config.Settings]("settings.yaml")
 	if err != nil {
 		logger.Fatal().Err(err).Msg("Couldn't load settings.")
 	}
@@ -245,11 +246,7 @@ func createKafka(settings *config.Settings) (sarama.Client, error) {
 }
 
 func serveMonitoring(port string, logger *zerolog.Logger) *fiber.App {
-	monApp := fiber.New(fiber.Config{DisableStartupMessage: true})
-
-	// Health check.
-	monApp.Get("/", func(c *fiber.Ctx) error { return nil })
-	monApp.Get("/metrics", adaptor.HTTPHandler(promhttp.Handler()))
+	monApp := newMonitoringApp()
 
 	go func() {
 		if err := monApp.Listen(":" + port); err != nil {
@@ -283,4 +280,16 @@ func startGRPCServer(settings *config.Settings, logger *zerolog.Logger, dbs db.S
 	if err := server.Serve(listen); err != nil {
 		logger.Fatal().Err(err).Msg("gRPC server terminated unexpectedly")
 	}
+}
+
+// newMonitoringApp builds the health check and metrics server.
+func newMonitoringApp() *fiber.App {
+	monApp := fiber.New(fiber.Config{DisableStartupMessage: true})
+	monApp.Use(fibercommon.DecompressionLimit(0))
+
+	// Health check.
+	monApp.Get("/", func(c *fiber.Ctx) error { return nil })
+	monApp.Get("/metrics", adaptor.HTTPHandler(promhttp.Handler()))
+
+	return monApp
 }
